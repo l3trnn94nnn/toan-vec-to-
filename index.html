@@ -3,160 +3,240 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Véc-tơ và tọa độ véc-tơ | Toán 10</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Véc-tơ và tọa độ véc-tơ - Toán 10</title>
+
+<!-- Font hỗ trợ tiếng Việt -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- MathJax hiển thị công thức Toán -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']]
+  },
+  chtml: {
+    scale: 1.15,
+    matchFontHeight: false
+  },
+  startup: {
+    typeset: true
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
 <style>
-:root {
-  --bg: #eeeae2;
-  --paper: #faf8f3;
-  --ink: #292923;
-  --muted: #77766e;
-  --accent: #9a7954;
-  --line: #d8d1c5;
-}
 * { box-sizing: border-box; }
+
+:root {
+  --bg: #e9e5dc;
+  --paper: #faf9f5;
+  --ink: #292923;
+  --muted: #77736b;
+  --accent: #987954;
+  --border: #d9d2c7;
+}
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: Arial, sans-serif;
+  font-family: "Be Vietnam Pro", Arial, sans-serif;
   overflow: hidden;
 }
+
 .slide {
   display: none;
   width: 100vw;
   height: 100vh;
-  padding: 6vh 9vw 11vh;
+  padding: 6vh 9vw 110px;
   background: var(--paper);
-  position: relative;
-  overflow: auto;
+  overflow-y: auto;
+  justify-content: center;
+  flex-direction: column;
 }
+
 .slide.active {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   animation: appear .35s ease;
 }
+
 @keyframes appear {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
 .kicker {
   color: var(--accent);
-  font-size: 30px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 2px;
   margin-bottom: 20px;
 }
-h1 { font-size: clamp(48px, 6vw, 82px); line-height: 1.12; margin: 0 0 28px; }
-h2 { font-size: clamp(40px, 4.5vw, 62px); margin: 0 0 28px; }
-p, li { font-size: clamp(30px, 2.5vw, 38px); line-height: 1.5; }
+
+h1 {
+  font-size: clamp(48px, 6vw, 82px);
+  line-height: 1.25;
+  margin: 0 0 25px;
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(40px, 4.5vw, 62px);
+  margin: 0 0 28px;
+  font-weight: 800;
+}
+
+p, li {
+  font-size: clamp(28px, 2.4vw, 36px);
+  line-height: 1.6;
+}
+
 ul { padding-left: 45px; }
+
 .formula {
-  font-size: clamp(38px, 4vw, 58px);
   background: #eee9df;
   border-left: 8px solid var(--accent);
+  border-radius: 12px;
   padding: 25px 35px;
   margin: 20px 0;
-  border-radius: 8px;
+  font-size: clamp(32px, 3.5vw, 48px);
   width: fit-content;
   max-width: 100%;
+  overflow-x: auto;
 }
-.note { color: var(--muted); font-size: 26px; }
+
+.formula mjx-container {
+  margin: 0 !important;
+}
+
+.panel {
+  background: #eee9df;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.panel h3 {
+  font-size: 32px;
+  margin-top: 0;
+}
+
+.panel p { font-size: 27px; }
+
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 25px;
+  gap: 22px;
 }
-.panel {
-  background: #eee9df;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 25px;
+
+.note {
+  color: var(--muted);
+  font-size: 25px;
 }
-.panel h3 { font-size: 34px; margin-top: 0; }
-.panel p { font-size: 29px; }
+
 .controls {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
   height: 82px;
-  background: rgba(250,248,243,.96);
-  border-top: 1px solid var(--line);
+  background: var(--paper);
+  border-top: 1px solid var(--border);
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 18px;
+  align-items: center;
+  gap: 15px;
   z-index: 10;
 }
+
 button {
-  border: 1px solid var(--line);
   background: #e9e3d8;
-  color: var(--ink);
+  border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 13px 22px;
-  font-size: 23px;
+  padding: 13px 20px;
+  font-family: inherit;
+  font-size: 19px;
   cursor: pointer;
+  color: var(--ink);
 }
+
 button:hover { background: #d9cbb8; }
-button.primary { background: #8f7658; color: white; }
-#counter { font-size: 22px; color: var(--muted); min-width: 100px; text-align: center; }
+
+button.primary {
+  background: var(--accent);
+  color: white;
+}
+
+#counter {
+  font-size: 19px;
+  min-width: 85px;
+  text-align: center;
+}
+
 .progress {
   position: fixed;
   bottom: 82px;
   left: 0;
   height: 5px;
   background: var(--accent);
-  width: 0;
-  z-index: 11;
   transition: width .3s;
+  z-index: 11;
 }
+
+.answer {
+  display: none;
+  background: #e8e3d9;
+  padding: 20px;
+  border-radius: 12px;
+  font-size: 28px;
+  margin-top: 20px;
+}
+
+.answer.show { display: block; }
+
 #floating {
   position: fixed;
   pointer-events: none;
   z-index: 20;
-  font-size: 38px;
+  font-size: 34px;
   color: var(--accent);
   animation: floatUp 1.2s forwards;
 }
+
 @keyframes floatUp {
-  from { opacity: 1; transform: translateY(0) scale(.8); }
-  to { opacity: 0; transform: translateY(-100px) scale(1.3); }
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-90px); }
 }
-svg { max-width: 100%; }
-.diagram { width: 100%; max-height: 340px; }
-.answer {
-  display: none;
-  margin-top: 15px;
-  padding: 18px;
-  background: #e8e3d9;
-  border-radius: 12px;
-  font-size: 30px;
-}
-.answer.show { display: block; }
-.fullscreen .slide { padding-top: 5vh; }
-@media(max-width:700px) {
+
+@media(max-width: 700px) {
   .grid { grid-template-columns: 1fr; }
-  .slide { padding: 5vh 6vw 110px; }
+  .slide { padding: 5vh 6vw 120px; }
   .controls { gap: 5px; }
-  button { padding: 10px; font-size: 16px; }
-  #counter { font-size: 16px; min-width: 65px; }
+  button { padding: 9px; font-size: 14px; }
+  #counter { min-width: 55px; font-size: 14px; }
 }
 </style>
 </head>
+
 <body>
 
 <section class="slide active">
-  <div class="kicker">Toán học · Lớp 10</div>
-  <h1>VÉC-TƠ VÀ<br> TỌA ĐỘ VÉC-TƠ</h1>
-  <p>Khám phá những đại lượng có hướng và cách biểu diễn chúng trên mặt phẳng tọa độ.</p>
-  <div class="formula">⃗AB &nbsp;&nbsp; (x ; y)</div>
-  <p class="note">Bài học tương tác · Nhấn → để bắt đầu</p>
+  <div class="kicker">TOÁN HỌC · LỚP 10</div>
+  <h1>VÉC-TƠ VÀ<br>TỌA ĐỘ VÉC-TƠ</h1>
+  <p>Khám phá đại lượng có hướng và cách biểu diễn chúng trên mặt phẳng tọa độ.</p>
+  <div class="formula">
+    \(\overrightarrow{AB}=(x;y)\)
+  </div>
+  <p class="note">Bài học tương tác · Nhấn mũi tên để bắt đầu</p>
 </section>
 
 <section class="slide">
-  <div class="kicker">Phần 01 · Khái niệm</div>
+  <div class="kicker">PHẦN 01 · KHÁI NIỆM</div>
   <h2>Véc-tơ là gì?</h2>
   <p>Véc-tơ là một đoạn thẳng có hướng.</p>
   <div class="grid">
@@ -169,139 +249,148 @@ svg { max-width: 100%; }
       <p>Nơi véc-tơ hướng tới.</p>
     </div>
   </div>
-  <div class="formula">Véc-tơ AB = ⃗AB</div>
-  <p class="note">Ví dụ: hướng di chuyển từ A đến B.</p>
+  <div class="formula">\(\overrightarrow{AB}\)</div>
+  <p>Đọc là véc-tơ AB.</p>
 </section>
 
 <section class="slide">
-  <div class="kicker">Phần 02 · Đặc điểm</div>
-  <h2>Ba yếu tố của véc-tơ</h2>
+  <div class="kicker">PHẦN 02 · ĐẶC ĐIỂM</div>
+  <h2>Các yếu tố của véc-tơ</h2>
   <div class="grid">
     <div class="panel">
-      <h3>1. Điểm đặt</h3>
+      <h3>Điểm đặt</h3>
       <p>Vị trí bắt đầu của véc-tơ.</p>
     </div>
     <div class="panel">
-      <h3>2. Phương</h3>
+      <h3>Phương</h3>
       <p>Đường thẳng chứa véc-tơ.</p>
     </div>
     <div class="panel">
-      <h3>3. Chiều</h3>
+      <h3>Chiều</h3>
       <p>Hướng từ điểm đầu đến điểm cuối.</p>
     </div>
     <div class="panel">
-      <h3>4. Độ dài</h3>
+      <h3>Độ dài</h3>
       <p>Khoảng cách giữa hai đầu mút.</p>
     </div>
   </div>
+  <div class="formula">\(\left|\overrightarrow{AB}\right|=AB\)</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Phần 03 · Minh họa</div>
-  <h2>Quan sát một véc-tơ</h2>
-  <svg class="diagram" viewBox="0 0 700 280">
-    <defs>
-      <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto">
-        <path d="M0,0 L0,8 L10,4 z" fill="#9a7954"/>
-      </marker>
-    </defs>
-    <line x1="130" y1="180" x2="550" y2="75" stroke="#9a7954" stroke-width="7" marker-end="url(#arrow)"/>
-    <circle cx="130" cy="180" r="7" fill="#292923"/>
-    <text x="100" y="220" font-size="32" fill="#292923">A</text>
-    <text x="560" y="75" font-size="32" fill="#292923">B</text>
-    <text x="280" y="90" font-size="34" fill="#9a7954">⃗AB</text>
-  </svg>
-  <p>Véc-tơ ⃗AB có điểm đầu A, điểm cuối B và hướng từ A đến B.</p>
-</section>
-
-<section class="slide">
-  <div class="kicker">Phần 04 · Tọa độ</div>
+  <div class="kicker">PHẦN 03 · TỌA ĐỘ</div>
   <h2>Tọa độ của véc-tơ</h2>
-  <p>Trong mặt phẳng Oxy, cho A(x₁; y₁), B(x₂; y₂).</p>
-  <div class="formula">⃗AB = (x₂ − x₁ ; y₂ − y₁)</div>
+  <p>Cho hai điểm \(A(x_1;y_1)\) và \(B(x_2;y_2)\).</p>
+  <div class="formula">
+    \[
+    \overrightarrow{AB}
+    =(x_2-x_1;y_2-y_1)
+    \]
+  </div>
   <p>Hoành độ véc-tơ bằng hiệu hoành độ hai điểm.</p>
   <p>Tung độ véc-tơ bằng hiệu tung độ hai điểm.</p>
 </section>
 
 <section class="slide">
-  <div class="kicker">Phần 05 · Ví dụ</div>
+  <div class="kicker">PHẦN 04 · VÍ DỤ</div>
   <h2>Cùng giải một ví dụ</h2>
-  <p>Cho A(1; 2), B(4; 6). Tìm tọa độ véc-tơ ⃗AB.</p>
-  <div class="formula">⃗AB = (4 − 1 ; 6 − 2)</div>
-  <div class="formula">⃗AB = (3 ; 4)</div>
-  <p>Vậy tọa độ véc-tơ ⃗AB là (3; 4).</p>
+  <p>Cho \(A(1;2)\), \(B(4;6)\). Tìm tọa độ véc-tơ \(\overrightarrow{AB}\).</p>
+  <div class="formula">
+    \[
+    \overrightarrow{AB}=(4-1;6-2)
+    \]
+  </div>
+  <div class="formula">
+    \[
+    \boxed{\overrightarrow{AB}=(3;4)}
+    \]
+  </div>
+  <p>Vậy tọa độ véc-tơ cần tìm là \((3;4)\).</p>
 </section>
 
 <section class="slide">
-  <div class="kicker">Phần 06 · Phép toán</div>
-  <h2>Các phép toán véc-tơ</h2>
+  <div class="kicker">PHẦN 05 · PHÉP TOÁN</div>
+  <h2>Cộng và trừ véc-tơ</h2>
   <div class="panel">
     <h3>Phép cộng</h3>
-    <div class="formula">(a₁; a₂) + (b₁; b₂)</div>
-    <p>= (a₁ + b₁; a₂ + b₂)</p>
+    <div class="formula">
+      \[
+      (a_1;a_2)+(b_1;b_2)
+      =(a_1+b_1;a_2+b_2)
+      \]
+    </div>
   </div>
   <div class="panel">
     <h3>Phép trừ</h3>
-    <div class="formula">(a₁; a₂) − (b₁; b₂)</div>
-    <p>= (a₁ − b₁; a₂ − b₂)</p>
+    <div class="formula">
+      \[
+      (a_1;a_2)-(b_1;b_2)
+      =(a_1-b_1;a_2-b_2)
+      \]
+    </div>
   </div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Phần 07 · Ứng dụng</div>
+  <div class="kicker">PHẦN 06 · ỨNG DỤNG</div>
   <h2>Véc-tơ trong thực tế</h2>
   <div class="grid">
     <div class="panel">
       <h3>Di chuyển</h3>
-      <p>Mô tả hướng và độ dịch chuyển của một người.</p>
+      <p>Mô tả hướng và độ dịch chuyển.</p>
     </div>
     <div class="panel">
       <h3>Vật lý</h3>
-      <p>Biểu diễn lực tác dụng lên một vật.</p>
+      <p>Biểu diễn lực tác dụng lên vật.</p>
     </div>
     <div class="panel">
       <h3>Bản đồ</h3>
-      <p>Mô tả hướng đi từ vị trí này đến vị trí khác.</p>
+      <p>Mô tả hướng đi giữa hai vị trí.</p>
     </div>
     <div class="panel">
       <h3>Đồ họa</h3>
-      <p>Điều khiển chuyển động của hình ảnh.</p>
+      <p>Biểu diễn chuyển động của hình ảnh.</p>
     </div>
   </div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Phần 08 · Luyện tập</div>
+  <div class="kicker">PHẦN 07 · LUYỆN TẬP</div>
   <h2>Thử sức nhé!</h2>
-  <p>Cho A(2; 1), B(5; 7). Tọa độ véc-tơ ⃗AB là bao nhiêu?</p>
+  <p>Cho \(A(2;1)\), \(B(5;7)\). Tọa độ véc-tơ \(\overrightarrow{AB}\) là:</p>
   <div class="grid">
-    <button onclick="check(false,'Kết quả chưa đúng. Hãy lấy tọa độ B trừ tọa độ A.')">A. (7; 8)</button>
-    <button onclick="check(true,'Chính xác! (5 − 2; 7 − 1) = (3; 6).')">B. (3; 6)</button>
-    <button onclick="check(false,'Chưa chính xác. Hãy thử tính lại từng tọa độ.')">C. (3; 8)</button>
-    <button onclick="check(false,'Chưa đúng. Nhớ lấy tọa độ điểm cuối trừ điểm đầu.')">D. (2; 6)</button>
+    <button onclick="check(false)">A. (7; 8)</button>
+    <button onclick="check(true)">B. (3; 6)</button>
+    <button onclick="check(false)">C. (3; 8)</button>
+    <button onclick="check(false)">D. (2; 6)</button>
   </div>
   <div id="quizAnswer" class="answer"></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Phần 09 · Tổng kết</div>
+  <div class="kicker">PHẦN 08 · TỔNG KẾT</div>
   <h2>Ghi nhớ kiến thức</h2>
   <ul>
     <li>Véc-tơ là đoạn thẳng có hướng.</li>
     <li>Véc-tơ có điểm đầu, điểm cuối, phương, chiều và độ dài.</li>
-    <li>Công thức tọa độ: ⃗AB = (x₂ − x₁; y₂ − y₁).</li>
-    <li>Cộng, trừ véc-tơ theo từng tọa độ tương ứng.</li>
+    <li>Tọa độ véc-tơ được tính bằng tọa độ điểm cuối trừ điểm đầu.</li>
   </ul>
-  <div class="formula">Học Toán bằng cách hiểu và thực hành!</div>
+  <div class="formula">
+    \[
+    \overrightarrow{AB}
+    =(x_B-x_A;y_B-y_A)
+    \]
+  </div>
+  <p>Học Toán bằng cách hiểu và thực hành!</p>
 </section>
 
 <div class="progress" id="progress"></div>
+
 <div class="controls">
   <button onclick="previous()">← Trước</button>
-  <span id="counter">1 / 10</span>
+  <span id="counter">1 / 9</span>
   <button class="primary" onclick="next()">Tiếp →</button>
   <button onclick="toggleFull()">⛶ Toàn màn hình</button>
-  <button onclick="goStart()">⌂</button>
 </div>
 
 <script>
@@ -310,23 +399,29 @@ let current = 0;
 
 function showSlide(index) {
   current = Math.max(0, Math.min(index, slides.length - 1));
-  slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+
+  slides.forEach((slide, i) => {
+    slide.classList.toggle('active', i === current);
+  });
+
   document.getElementById('counter').textContent =
     `${current + 1} / ${slides.length}`;
+
   document.getElementById('progress').style.width =
     `${(current + 1) / slides.length * 100}%`;
-}
-function next() { showSlide(current + 1); }
-function previous() { showSlide(current - 1); }
-function goStart() { showSlide(0); }
 
-document.addEventListener('keydown', e => {
-  if (e.key === 'ArrowRight' || e.key === ' ') next();
-  if (e.key === 'ArrowLeft') previous();
-  if (e.key === 'Home') goStart();
-  if (e.key === 'End') showSlide(slides.length - 1);
-  if (e.key.toLowerCase() === 'f') toggleFull();
-});
+  if (window.MathJax) {
+    MathJax.typesetPromise([slides[current]]);
+  }
+}
+
+function next() {
+  showSlide(current + 1);
+}
+
+function previous() {
+  showSlide(current - 1);
+}
 
 function toggleFull() {
   if (!document.fullscreenElement) {
@@ -336,25 +431,39 @@ function toggleFull() {
   }
 }
 
-function check(correct, message) {
+function check(correct) {
   const box = document.getElementById('quizAnswer');
-  box.textContent = message;
+  box.innerHTML = correct
+    ? 'Chính xác! \\(\\overrightarrow{AB}=(5-2;7-1)=(3;6)\\).'
+    : 'Chưa chính xác. Hãy lấy tọa độ điểm B trừ tọa độ điểm A.';
   box.classList.add('show');
+
+  if (window.MathJax) {
+    MathJax.typesetPromise([box]);
+  }
 }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') next();
+  if (e.key === 'ArrowLeft') previous();
+  if (e.key.toLowerCase() === 'f') toggleFull();
+});
 
 document.addEventListener('click', e => {
   if (e.target.closest('button')) return;
+
   const symbol = document.createElement('div');
   symbol.id = 'floating';
-  const symbols = ['⃗AB', '→', 'α', 'β', '(x; y)', 'Oxy'];
-  symbol.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+  symbol.textContent = '✦';
   symbol.style.left = e.clientX + 'px';
   symbol.style.top = e.clientY + 'px';
+
   document.body.appendChild(symbol);
   setTimeout(() => symbol.remove(), 1200);
 });
 
 showSlide(0);
 </script>
+
 </body>
 </html>
